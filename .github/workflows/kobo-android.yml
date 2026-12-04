@@ -9,6 +9,9 @@ on:
       - 'tools/**'
       - '.github/workflows/kobo-android.yml'
   workflow_dispatch:
+concurrency:
+  group: kobo-build-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -30,7 +33,7 @@ jobs:
       - name: Validate EPUB XML and exported content
         run: node tests/book-export.test.cjs
       - name: Build and test Android
-        run: bash ./gradlew --no-daemon testDebugUnitTest assembleDebug lintDebug
+        run: bash ./gradlew --no-daemon assembleDebug testDebugUnitTest lintDebug
       - name: Collect APK
         run: cp app/build/outputs/apk/debug/app-debug.apk NovelWeaver-Kobo-debug.apk
       - uses: actions/upload-artifact@v4

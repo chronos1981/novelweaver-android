@@ -74,6 +74,7 @@ replace("function exportBookDialog(){", (root/'tools/kobo-transfer.js').read_tex
 replace("<button class=\"outline-button\" data-action=\"export-book-dialog\">Export book</button></div><div class=\"setting-card\"><div class=\"desc\"><h3>Custom spelling dictionary", "<button class=\"outline-button\" data-action=\"export-book-dialog\">Export book</button></div><div class=\"setting-card\"><div class=\"desc\"><h3>Send to Kobo</h3><p>Transfer one or more EPUB ebooks to a Kobo on the same Wi-Fi network.</p></div><button class=\"primary-button\" data-action=\"kobo-transfer\">Send to Kobo</button></div><div class=\"setting-card\"><div class=\"desc\"><h3>Custom spelling dictionary")
 replace("{text:'Ebook .epub',value:'epub',primary:true}],async v=>{if(v==='txt')", "{text:'Send to Kobo',value:'kobo'},{text:'Ebook .epub',value:'epub',primary:true}],async v=>{if(v==='kobo'){koboTransferDialog();return}if(v==='txt')")
 replace("case 'export-book-dialog':exportBookDialog();break;", "case 'export-book-dialog':exportBookDialog();break;case 'kobo-transfer':koboTransferDialog();break;")
+replace('</head>', '<style>\n'+(root/'tools/listen-portrait.css').read_text()+'</style></head>')
 path.write_text(s)
 (root/'WEB-SOURCE.txt').write_text((root/'WEB-SOURCE.txt').read_text().replace('Desktop adapter:','Android adapter:')+'\nAndroid host uses the same paragraph, threads, history, reader, covers, exports and Quill engine.\n')
 print('Android editor packaged:',len(s.encode()),'bytes')

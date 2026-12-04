@@ -435,7 +435,31 @@ html.ebook-fallback-active,html.ebook-fallback-active body{overflow:hidden!impor
 <title>NovelWeaver — Offline Writing Studio</title>
 <!-- Site configuration lives in a separate file so app updates do not erase it. -->
 <script src="./desktop-host.js"></script>
-<style>.save-status{max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}</style><style>.chapter-navigation{display:flex;gap:8px;flex-basis:100%;width:100%}.chapter-navigation button{flex:1;min-width:0}.chapter-navigation button:disabled{opacity:.45;cursor:default}</style><style>.chapter-navigation-footer{margin:18px 0 56px}</style><style>.paragraph-quick-voice{margin-left:auto;display:flex;gap:8px;align-items:flex-end;justify-content:flex-end;flex-wrap:wrap;max-width:100%}.paragraph-quick-voice label{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 140px;max-width:220px}.paragraph-quick-voice label span{font:12px var(--font-ui,sans-serif);color:var(--muted,#657a82)}.paragraph-quick-voice select{max-width:100%;width:100%;min-height:40px;border:1px solid #b8c8c8;border-radius:8px;padding:7px 8px;background:var(--paper,#fff);color:inherit;font:inherit}.paragraph-quick-voice button{min-height:40px;white-space:nowrap}.paragraph-quick-voice select:disabled,.paragraph-quick-voice button:disabled{opacity:.5}.para-meta>.chip-button{max-width:100%;white-space:normal;text-align:left}</style></head>
+<style>.save-status{max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}</style><style>.chapter-navigation{display:flex;gap:8px;flex-basis:100%;width:100%}.chapter-navigation button{flex:1;min-width:0}.chapter-navigation button:disabled{opacity:.45;cursor:default}</style><style>.chapter-navigation-footer{margin:18px 0 56px}</style><style>.paragraph-quick-voice{margin-left:auto;display:flex;gap:8px;align-items:flex-end;justify-content:flex-end;flex-wrap:wrap;max-width:100%}.paragraph-quick-voice label{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 140px;max-width:220px}.paragraph-quick-voice label span{font:12px var(--font-ui,sans-serif);color:var(--muted,#657a82)}.paragraph-quick-voice select{max-width:100%;width:100%;min-height:40px;border:1px solid #b8c8c8;border-radius:8px;padding:7px 8px;background:var(--paper,#fff);color:inherit;font:inherit}.paragraph-quick-voice button{min-height:40px;white-space:nowrap}.paragraph-quick-voice select:disabled,.paragraph-quick-voice button:disabled{opacity:.5}.para-meta>.chip-button{max-width:100%;white-space:normal;text-align:left}</style><style>
+/* Android Listen: keep nested voice filters and long select labels within the viewport. */
+@media (orientation:portrait) and (max-width:720px){
+  #main-body:has(.listen-panel) > .page-top > div{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  #main-body:has(.listen-panel) > .page-top h1{font-size:clamp(22px,6vw,28px)}
+  .listen-panel{width:100%;max-width:100%;min-width:0;padding:12px 10px;overflow-wrap:anywhere}
+  .listen-panel .reader-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px;min-width:0;width:100%;max-width:100%}
+  .listen-panel .reader-toolbar > label{min-width:0;max-width:100%;width:100%;gap:3px}
+  .listen-panel .reader-toolbar > .voice-filter-controls{grid-column:1/-1;margin:0}
+  .listen-panel .reader-toolbar > label:has(#listen-voice),.listen-panel .reader-toolbar > label:has(#listen-rate){grid-column:1/-1}
+  .listen-panel select{display:block;width:100%;min-width:0;max-width:100%;height:44px;margin:0;padding:8px 22px 8px 8px;text-overflow:ellipsis;font-size:14px}
+  .listen-panel input[type=range]{display:block;min-width:0;max-width:100%;margin:0;min-height:32px}
+  .listen-controls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px minmax(0,1fr);gap:6px;margin:12px 0}
+  .listen-controls button{width:100%;min-width:0;min-height:44px;padding:8px 4px;font-size:13px;white-space:normal}
+  .listen-current{min-width:0;max-width:100%;padding:12px;margin-top:10px}
+  .listen-current .item-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .listen-current .item-actions button{min-width:0;width:100%;min-height:44px;padding:8px;white-space:normal;overflow-wrap:anywhere;text-align:center}
+  .listen-excerpt{max-width:100%;font-size:17px;line-height:1.55}
+  .listen-panel .reader-stats{margin:8px 0;gap:6px}
+}
+@media (orientation:portrait) and (max-width:350px){
+  .listen-panel .reader-toolbar,.listen-current .item-actions{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
 <body>
 <div class="app" id="app">
 <header class="topbar">
